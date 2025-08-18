@@ -28,3 +28,5 @@ jobs:
         uses: advanced-security/maven-dependency-submission-action@v4
         with:
           directory: messenger
+        env:
+          MAVEN_OPTS: "-Ddepgraph.reactor=false"
