@@ -25,8 +25,7 @@ jobs:
         run: mvn -B package
 
       - name: Update dependency graph
+        working-directory: messenger
         uses: advanced-security/maven-dependency-submission-action@v4
-        with:
-          directory: messenger
         env:
-          MAVEN_OPTS: "-Ddepgraph.reactor=false"
+          MAVEN_OPTS: "-Dmaven.main.skip=true -Dmaven.test.skip=true"
